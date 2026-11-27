@@ -2,6 +2,8 @@
 
 ## Guías listas para usar
 
+- [Máquina nueva con Docker y navegador](GUIA-MAQUINA-NUEVA.md): descarga ZIP sin instalar Git, carpetas y ejecución paso a paso.
+- [PDF para máquina nueva](GUIA-MAQUINA-NUEVA.pdf): instrucciones y códigos completos.
 - [Guía para copiar y pegar](GUIA-COPIAR-PEGAR.md): pasos completos de CMD, Wokwi, Jupyter, Prometheus y Grafana.
 - [Descargar la guía en PDF](GUIA-COPIAR-PEGAR.pdf): la misma guía, con texto seleccionable.
 - [Guía detallada del ensayo original](GUIA-DETALLADA.md): referencia de la corrida en lambda26 y sus resultados.
