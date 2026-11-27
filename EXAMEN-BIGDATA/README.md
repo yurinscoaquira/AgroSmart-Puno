@@ -1,5 +1,11 @@
 # EXAMEN BIGDATA — AgroSmart-Puno
 
+## Guías listas para usar
+
+- [Guía para copiar y pegar](GUIA-COPIAR-PEGAR.md): pasos completos de CMD, Wokwi, Jupyter, Prometheus y Grafana.
+- [Descargar la guía en PDF](GUIA-COPIAR-PEGAR.pdf): la misma guía, con texto seleccionable.
+- [Guía detallada del ensayo original](GUIA-DETALLADA.md): referencia de la corrida en lambda26 y sus resultados.
+
 Paquete de práctica del flujo de temperatura, dentro de la rama del proyecto
 AgroSmart-Puno. Material de ensayo previo: el examen compartido prohíbe IA;
 utiliza archivos y apuntes durante la evaluación solo si el docente lo permite.
