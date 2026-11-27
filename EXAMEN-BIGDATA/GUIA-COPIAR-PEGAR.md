@@ -48,6 +48,8 @@ Abre Docker Desktop y espera que arranque. Estos comandos crean una carpeta nuev
 si ya existe AgroSmart-EXAMEN-BIGDATA, entra en ella o elige otro destino de clon.
 
 ```cmd
+if not exist "%USERPROFILE%\BigData-Practica" mkdir "%USERPROFILE%\BigData-Practica"
+cd /d "%USERPROFILE%\BigData-Practica"
 git clone --branch codex/examen-bigdata --single-branch ^
   https://github.com/yurinscoaquira/AgroSmart-Puno.git AgroSmart-EXAMEN-BIGDATA
 cd AgroSmart-EXAMEN-BIGDATA\EXAMEN-BIGDATA
@@ -63,7 +65,54 @@ Los puertos de este paquete coinciden con el proyecto anterior. No levantes ambo
 entornos simultáneamente en los mismos puertos. Esta guía sigue únicamente el
 Compose de EXAMEN-BIGDATA, no los Compose separados de lambda26.
 
-## 1.2 CMD: construir e iniciar
+## 1.2 La carpeta exacta desde la que trabajarás
+
+El repositorio se descarga dentro de tu carpeta de usuario, en BigData-Practica.
+La carpeta de trabajo del paquete es:
+
+%USERPROFILE%\BigData-Practica\AgroSmart-EXAMEN-BIGDATA\EXAMEN-BIGDATA
+
+Si tu usuario es ROG, corresponde a:
+
+C:\Users\ROG\BigData-Practica\AgroSmart-EXAMEN-BIGDATA\EXAMEN-BIGDATA
+
+No es necesario que exista un disco D:. En otra máquina, %USERPROFILE% toma
+automáticamente la carpeta del usuario con el que iniciaste Windows.
+
+Cada vez que abras otra CMD y quieras administrar este paquete, ejecuta:
+
+```cmd
+cd /d "%USERPROFILE%\BigData-Practica\AgroSmart-EXAMEN-BIGDATA\EXAMEN-BIGDATA"
+dir /b
+```
+
+Debes ver compose.yml, README.md, las guías y las carpetas notebooks, wokwi,
+sensor, pyspark, prometheus y grafana. Si no aparece compose.yml, todavía no estás
+en la carpeta correcta. No ejecutes docker compose desde C:\Users\ROG a secas.
+
+| Archivo o carpeta | Para qué sirve |
+|---|---|
+| compose.yml | Arranca todos los servicios de este paquete |
+| .env | Tu token de Jupyter, contraseña de Grafana y puertos |
+| notebooks/ | Cuaderno que abrirás desde Jupyter |
+| wokwi/sketch.ino | Programa completo para copiar a Wokwi |
+| wokwi/diagram.json | Circuito completo para copiar a Wokwi |
+| wokwi/libraries.txt | Nombres de las tres librerías de Wokwi |
+| sensor/app/bridge_mqtt_kafka.py | Puente ejecutado automáticamente por Docker |
+| grafana/ | Fuente de datos y tablero ya configurados |
+
+Si ya habías clonado esta rama en ESTA ruta, no vuelvas a clonar ni a copiar
+.env.example sobre tu .env. Entra en la carpeta y, con tu trabajo guardado y sin
+cambios locales pendientes, descarga las novedades con:
+
+```cmd
+git pull --ff-only origin codex/examen-bigdata
+```
+
+Si Git avisa que tienes cambios locales, no uses reset ni borres archivos:
+conserva primero tu cuaderno y revisa el mensaje.
+
+## 1.3 CMD: construir e iniciar
 
 ```cmd
 docker compose config --quiet
@@ -90,6 +139,25 @@ otro topic ni conectar redes manualmente en este despliegue.
 | Grafana | http://localhost:43000 |
 
 Si cambias puertos en .env, usa esos nuevos puertos en el navegador.
+
+## 1.4 Orden para hacerlo funcionar después del despliegue
+
+1. Docker Desktop debe estar abierto y los servicios iniciados desde la carpeta indicada.
+2. Abre Wokwi en el navegador y copia los archivos de la carpeta wokwi/.
+3. Instala sus tres librerías, guarda y pulsa Iniciar simulación. Docker no inicia Wokwi por ti.
+4. Comprueba mensajes nuevos en Kafka UI.
+5. Abre Jupyter y el archivo examen_temperatura_yurinscoaquira.ipynb.
+6. Ejecuta sus celdas por orden. Espera el historial antes de entrenar.
+7. Inicia la consulta que publica métricas y comprueba HTTP 200.
+8. Abre Prometheus y Grafana para comprobar los datos y el cambio en vivo.
+
+En Jupyter, la carpeta notebooks/ del equipo aparece como /opt dentro del
+contenedor. El cuaderno está en la raíz que muestra Jupyter; no necesitas abrir
+el archivo ipynb haciendo doble clic en Windows. Los resultados de esta práctica
+se guardarán en notebooks/examen-temperatura-yurinscoaquira/artifacts/ del equipo.
+
+Si trabajas desde otro clon o usas puertos distintos, conserva esa ubicación
+y esos valores: no mezcles el Jupyter del entorno anterior con este paquete.
 
 # 2. Wokwi y el puente · Pregunta 1
 
@@ -242,7 +310,7 @@ void loop() {
 }
 ```
 
-Guarda y pulsa ▶. Espera WiFi conectado, reloj sincronizado, MQTT conectado y
+Guarda y pulsa Iniciar simulación. Espera WiFi conectado, reloj sincronizado, MQTT conectado y
 Publicado: {...}. El DHT22 puede repetir valores entre publicaciones.
 
 ## 2.4 CMD: comprobar el puente
